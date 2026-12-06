@@ -1,106 +1,386 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<title>ShopKart - Smart Shopping</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-  body { margin:0; min-height:100vh; background: linear-gradient(160deg, #ff6b9d, #a855f7, #22d3ee); display:flex; align-items:center; justify-content:center; padding:16px; }
-  .card { background: white; width:100%; max-width:420px; border-radius:26px; overflow:hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.45); animation: pop 0.6s ease; }
-  @keyframes pop { from { transform: scale(0.9); opacity:0; } to { transform: scale(1); opacity:1; } }
-  .header { background: linear-gradient(135deg, #0f766e, #06b6d4 50%, #f59e0b); color:white; padding:28px 20px; text-align:center; }
-  .header .logo { font-size:38px; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3)); }
-  .header h1 { margin:5px 0 0; font-size:30px; letter-spacing:1px; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-  .header p { margin:8px 0 0; font-size:13px; background: rgba(255,255,255,0.25); display:inline-block; padding:6px 14px; border-radius:20px; }
-  .form { padding:22px; }
-  label { font-weight:700; font-size:13px; color:#1e293b; display:block; margin-top:16px; margin-bottom:6px; }
-  input { width:100%; padding:13px 14px; border:2px solid #f1e5ff; border-radius:12px; font-size:15px; outline:none; background:#fdf4ff; transition:0.2s; }
-  input:focus { border-color:#a855f7; background:white; transform: scale(1.01); box-shadow: 0 0 0 4px rgba(168,85,247,0.15); }
-  .choices { display:flex; gap:8px; flex-wrap:wrap; }
-  .choice { flex:1; min-width:75px; text-align:center; padding:11px 5px; border:2px solid #e9d5ff; border-radius:12px; cursor:pointer; font-size:13px; background:#faf5ff; transition:0.2s; }
-  .choice:active { transform: scale(0.95); }
-  .choice.active { background:#0f766e; color:white; border-color:#0f766e; font-weight:800; box-shadow:0 5px 15px rgba(15,118,110,0.35); }
-  .site-choice.active { background: linear-gradient(90deg, #ec4899, #f59e0b); color:white; border-color:#ec4899; }
-  .btn { width:100%; margin-top:24px; background: linear-gradient(90deg, #ec4899, #a855f7, #06b6d4); color:white; border:none; padding:16px; border-radius:14px; font-size:17px; font-weight:800; cursor:pointer; box-shadow:0 8px 20px rgba(236,72,153,0.4); }
-  .btn:active { transform: scale(0.98); }
-  #preview { display:none; margin-top:18px; background:#fef3c7; border:1.5px dashed #f59e0b; padding:14px; border-radius:12px; font-size:14px; line-height:1.6; color:#444; }
-  .footer { text-align:center; font-size:11px; color:#999; padding-bottom:16px; }
-</style>
+  <title>ShopKart - Smart Shopping</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("shopkart-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) { }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-page: linear-gradient(160deg, #ff6b9d, #a855f7, #22d3ee);
+      --bg-card: #ffffff;
+      --border-card: transparent;
+      --shadow-card: 0 25px 50px rgba(0, 0, 0, 0.45);
+      --bg-header: linear-gradient(135deg, #0f766e, #06b6d4 50%, #f59e0b);
+      --text-label: #1e293b;
+      --text-input: #1e293b;
+      --text-placeholder: #94a3b8;
+      --bg-input: #fdf4ff;
+      --border-input: #f1e5ff;
+      --bg-input-focus: #ffffff;
+      --bg-choice: #faf5ff;
+      --border-choice: #e9d5ff;
+      --text-choice: #1e293b;
+      --bg-choice-hover: #f3e8ff;
+      --bg-preview: #fef3c7;
+      --border-preview: #f59e0b;
+      --text-preview: #444444;
+      --text-footer: #999999;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: linear-gradient(160deg, #0f172a, #1e1b4b, #0f2942);
+      --bg-card: #111827;
+      --border-card: rgba(255, 255, 255, 0.1);
+      --shadow-card: 0 25px 50px rgba(0, 0, 0, 0.75);
+      --bg-header: linear-gradient(135deg, #0d5c56, #0e7490 50%, #b45309);
+      --text-label: #e2e8f0;
+      --text-input: #f8fafc;
+      --text-placeholder: #64748b;
+      --bg-input: #1e293b;
+      --border-input: #334155;
+      --bg-input-focus: #0f172a;
+      --bg-choice: #1e293b;
+      --border-choice: #334155;
+      --text-choice: #e2e8f0;
+      --bg-choice-hover: #293548;
+      --bg-preview: #272013;
+      --border-preview: #d97706;
+      --text-preview: #fde68a;
+      --text-footer: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-page);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: background 0.3s ease;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      animation: pop 0.6s ease;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .header {
+      position: relative;
+      background: var(--bg-header);
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+      transition: background 0.3s ease;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.22);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .header .logo {
+      font-size: 38px;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+    }
+
+    .header h1 {
+      margin: 5px 0 0;
+      font-size: 30px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .header p {
+      margin: 8px 0 0;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.25);
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .form {
+      padding: 22px;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-label);
+      display: block;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 2px solid var(--border-input);
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      color: var(--text-input);
+      background: var(--bg-input);
+      transition: 0.2s;
+    }
+
+    input::placeholder {
+      color: var(--text-placeholder);
+    }
+
+    input:focus {
+      border-color: #a855f7;
+      background: var(--bg-input-focus);
+      transform: scale(1.01);
+      box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2);
+    }
+
+    .choices {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .choice {
+      flex: 1;
+      min-width: 75px;
+      text-align: center;
+      padding: 11px 5px;
+      border: 2px solid var(--border-choice);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text-choice);
+      background: var(--bg-choice);
+      transition: 0.2s;
+    }
+
+    .choice:hover:not(.active) {
+      background: var(--bg-choice-hover);
+    }
+
+    .choice:active {
+      transform: scale(0.95);
+    }
+
+    .choice.active {
+      background: #0f766e;
+      color: white;
+      border-color: #0f766e;
+      font-weight: 800;
+      box-shadow: 0 5px 15px rgba(15, 118, 110, 0.35);
+    }
+
+    .site-choice.active {
+      background: linear-gradient(90deg, #ec4899, #f59e0b);
+      color: white;
+      border-color: #ec4899;
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 24px;
+      background: linear-gradient(90deg, #ec4899, #a855f7, #06b6d4);
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    #preview {
+      display: none;
+      margin-top: 18px;
+      background: var(--bg-preview);
+      border: 1.5px dashed var(--border-preview);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-preview);
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-footer);
+      padding-bottom: 16px;
+      transition: color 0.3s ease;
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="card">
-  <div class="header">
-    <div class="logo">🛒✨</div>
-    <h1>ShopKart</h1>
-    <p>✦ Your Smart Shopping Assistant ✦</p>
-  </div>
-
-  <div class="form">
-    <label>👤 Your Name</label>
-    <input type="text" id="name" placeholder="e.g. Rahul" oninput="showPreview()">
-
-    <label>🎂 Your Age</label>
-    <input type="number" id="age" placeholder="e.g. 20" oninput="showPreview()">
-
-    <label>🛍️ What do you want to buy?</label>
-    <input type="text" id="product" placeholder="e.g. Running Shoes, Headphones..." oninput="showPreview()">
-
-    <label>💰 Your Budget</label>
-    <div class="choices" id="budgetChoices">
-      <div class="choice" onclick="selectBudget(this,'Under ₹500')">💸<br>Under ₹500</div>
-      <div class="choice" onclick="selectBudget(this,'₹500 - 1000')">💰<br>₹500 - 1000</div>
-      <div class="choice" onclick="selectBudget(this,'₹1000 - 5000')">🤑<br>₹1000 - 5000</div>
-      <div class="choice" onclick="selectBudget(this,'₹5000+')">💎<br>₹5000+</div>
+  <div class="card">
+    <div class="header">
+      <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode"
+        aria-pressed="false">🌙 Dark</button>
+      <div class="logo">🛒✨</div>
+      <h1>ShopKart</h1>
+      <button onclick="toggleDark()
+      <p>✦ Your Smart Shopping Assistant ✦</p>
     </div>
 
-    <label>🛒 Where to shop?</label>
-    <div class="choices" id="siteChoices">
-      <div class="choice site-choice active" onclick="selectSite(this,'amazon')">Amazon</div>
-      <div class="choice site-choice" onclick="selectSite(this,'flipkart')">Flipkart</div>
-      <div class="choice site-choice" onclick="selectSite(this,'both')">Both 🔥</div>
+    <div class=" form">
+        <label>👤 Your Name</label>
+        <input type="text" id="name" placeholder="e.g. Rahul" oninput="showPreview()">
+
+        <label>🎂 Your Age</label>
+        <input type="number" id="age" placeholder="e.g. 20" oninput="showPreview()">
+
+        <label>🛍️ What do you want to buy?</label>
+        <input type="text" id="product" placeholder="e.g. Running Shoes, Headphones..." oninput="showPreview()">
+
+        <label>💰 Your Budget</label>
+        <div class="choices" id="budgetChoices">
+          <div class="choice" onclick="selectBudget(this,'Under ₹500')">💸<br>Under ₹500</div>
+          <div class="choice" onclick="selectBudget(this,'₹500 - 1000')">💰<br>₹500 - 1000</div>
+          <div class="choice" onclick="selectBudget(this,'₹1000 - 5000')">🤑<br>₹1000 - 5000</div>
+          <div class="choice" onclick="selectBudget(this,'₹5000+')">💎<br>₹5000+</div>
+        </div>
+
+        <label>🛒 Where to shop?</label>
+        <div class="choices" id="siteChoices">
+          <div class="choice site-choice active" onclick="selectSite(this,'amazon')">Amazon</div>
+          <div class="choice site-choice" onclick="selectSite(this,'flipkart')">Flipkart</div>
+          <div class="choice site-choice" onclick="selectSite(this,'both')">Both 🔥</div>
+        </div>
+
+        <div id="preview"></div>
+
+        <button class="btn" onclick="goShop()">Find My Product → 🚀</button>
     </div>
-
-    <div id="preview"></div>
-
-    <button class="btn" onclick="goShop()">Find My Product → 🚀</button>
+    <div class="footer">Made with ❤️ | ShopKart • Mangalore</div>
   </div>
-  <div class="footer">Made with ❤️ | ShopKart • Mangalore</div>
-</div>
 
-<script>
-let selectedBudget = "";
-let selectedSite = "amazon";
-function selectBudget(el, val) {
-  document.querySelectorAll("#budgetChoices .choice").forEach(c => c.classList.remove("active"));
-  el.classList.add("active"); selectedBudget = val; showPreview();
-}
-function selectSite(el, val) {
-  document.querySelectorAll("#siteChoices .choice").forEach(c => c.classList.remove("active"));
-  el.classList.add("active"); selectedSite = val; showPreview();
-}
-function showPreview() {
-  let name = document.getElementById("name").value.trim();
-  let product = document.getElementById("product").value.trim();
-  let box = document.getElementById("preview");
-  if (name || product) {
-    box.style.display = "block";
-    box.innerHTML = "👋 Hi <b>" + (name || "...") + "</b>! <br>🔍 You want: <b>" + (product || "...") + "</b><br>💰 Budget: <b>" + (selectedBudget || "Select budget") + "</b>";
-  } else { box.style.display = "none"; }
-}
-function goShop() {
-  let name = document.getElementById("name").value.trim();
-  let age = document.getElementById("age").value;
-  let product = document.getElementById("product").value.trim();
-  if (!name || !age || !product || !selectedBudget) { alert("Please fill Name, Age, Product and Budget!"); return; }
-  let searchText = product + " " + selectedBudget;
-  let amazonLink = "https://www.amazon.in/s?k=" + encodeURIComponent(searchText);
-  let flipkartLink = "https://www.flipkart.com/search?q=" + encodeURIComponent(searchText);
-  if (selectedSite === "amazon") window.open(amazonLink, "_blank");
-  else if (selectedSite === "flipkart") window.open(flipkartLink, "_blank");
-  else { window.open(amazonLink, "_blank"); window.open(flipkartLink, "_blank"); }
-}
-</script>
+  <script>
+    function updateThemeButton() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const btn = document.getElementById("themeToggle");
+      btn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+      btn.setAttribute("aria-pressed", String(isDark));
+      btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      if (nextTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      try {
+        localStorage.setItem("shopkart-theme", nextTheme);
+      } catch (e) { }
+      updateThemeButton();
+    }
+
+    updateThemeButton();
+
+    let selectedBudget = "";
+    let selectedSite = "amazon";
+    function selectBudget(el, val) {
+      document.querySelectorAll("#budgetChoices .choice").forEach(c => c.classList.remove("active"));
+      el.classList.add("active"); selectedBudget = val; showPreview();
+    }
+    function selectSite(el, val) {
+      document.querySelectorAll("#siteChoices .choice").forEach(c => c.classList.remove("active"));
+      el.classList.add("active"); selectedSite = val; showPreview();
+    }
+    function showPreview() {
+      let name = document.getElementById("name").value.trim();
+      let product = document.getElementById("product").value.trim();
+      let box = document.getElementById("preview");
+      if (name || product) {
+        box.style.display = "block";
+        box.innerHTML = "👋 Hi <b>" + (name || "...") + "</b>! <br>🔍 You want: <b>" + (product || "...") + "</b><br>💰 Budget: <b>" + (selectedBudget || "Select budget") + "</b>";
+      } else { box.style.display = "none"; }
+    }
+    function goShop() {
+      let name = document.getElementById("name").value.trim();
+      let age = document.getElementById("age").value;
+      let product = document.getElementById("product").value.trim();
+      if (!name || !age || !product || !selectedBudget) { alert("Please fill Name, Age, Product and Budget!"); return; }
+      let searchText = product + " " + selectedBudget;
+      let amazonLink = "https://www.amazon.in/s?k=" + encodeURIComponent(searchText);
+      let flipkartLink = "https://www.flipkart.com/search?q=" + encodeURIComponent(searchText);
+      if (selectedSite === "amazon") window.open(amazonLink, "_blank");
+      else if (selectedSite === "flipkart") window.open(flipkartLink, "_blank");
+      else { window.open(amazonLink, "_blank"); window.open(flipkartLink, "_blank"); }
+    }
+  </script>
 
 </body>
+
 </html>
