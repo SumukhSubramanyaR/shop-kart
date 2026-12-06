@@ -18,47 +18,51 @@
   <style>
     :root {
       color-scheme: light;
-      --bg-page: linear-gradient(160deg, #ff6b9d, #a855f7, #22d3ee);
+      --bg-page: linear-gradient(160deg, #f8fafc, #e2e8f0);
       --bg-card: #ffffff;
-      --border-card: transparent;
-      --shadow-card: 0 25px 50px rgba(0, 0, 0, 0.45);
-      --bg-header: linear-gradient(135deg, #0f766e, #06b6d4 50%, #f59e0b);
+      --border-card: #e2e8f0;
+      --shadow-card: 0 20px 45px rgba(15, 23, 42, 0.1);
+      --bg-header: linear-gradient(135deg, #0f172a, #1e293b);
       --text-label: #1e293b;
-      --text-input: #1e293b;
+      --text-input: #0f172a;
       --text-placeholder: #94a3b8;
-      --bg-input: #fdf4ff;
-      --border-input: #f1e5ff;
+      --bg-input: #f8fafc;
+      --border-input: #cbd5e1;
       --bg-input-focus: #ffffff;
-      --bg-choice: #faf5ff;
-      --border-choice: #e9d5ff;
+      --bg-choice: #f8fafc;
+      --border-choice: #e2e8f0;
       --text-choice: #1e293b;
-      --bg-choice-hover: #f3e8ff;
-      --bg-preview: #fef3c7;
-      --border-preview: #f59e0b;
-      --text-preview: #444444;
-      --text-footer: #999999;
+      --bg-choice-hover: #f1f5f9;
+      --bg-choice-active: #0f172a;
+      --border-choice-active: #0f172a;
+      --bg-preview: #eff6ff;
+      --border-preview: #93c5fd;
+      --text-preview: #1e3a8a;
+      --text-footer: #64748b;
     }
 
     [data-theme="dark"] {
       color-scheme: dark;
-      --bg-page: linear-gradient(160deg, #0f172a, #1e1b4b, #0f2942);
-      --bg-card: #111827;
-      --border-card: rgba(255, 255, 255, 0.1);
-      --shadow-card: 0 25px 50px rgba(0, 0, 0, 0.75);
-      --bg-header: linear-gradient(135deg, #0d5c56, #0e7490 50%, #b45309);
+      --bg-page: linear-gradient(160deg, #020617, #0f172a);
+      --bg-card: #0f172a;
+      --border-card: rgba(148, 163, 184, 0.18);
+      --shadow-card: 0 25px 50px rgba(0, 0, 0, 0.65);
+      --bg-header: linear-gradient(135deg, #1e293b, #0f172a);
       --text-label: #e2e8f0;
       --text-input: #f8fafc;
       --text-placeholder: #64748b;
       --bg-input: #1e293b;
       --border-input: #334155;
-      --bg-input-focus: #0f172a;
+      --bg-input-focus: #020617;
       --bg-choice: #1e293b;
       --border-choice: #334155;
       --text-choice: #e2e8f0;
-      --bg-choice-hover: #293548;
-      --bg-preview: #272013;
-      --border-preview: #d97706;
-      --text-preview: #fde68a;
+      --bg-choice-hover: #273449;
+      --bg-choice-active: #2563eb;
+      --border-choice-active: #3b82f6;
+      --bg-preview: #172554;
+      --border-preview: #3b82f6;
+      --text-preview: #dbeafe;
       --text-footer: #64748b;
     }
 
@@ -105,10 +109,11 @@
     .header {
       position: relative;
       background: var(--bg-header);
+      border-bottom: 1px solid var(--border-card);
       color: white;
       padding: 28px 20px;
       text-align: center;
-      transition: background 0.3s ease;
+      transition: background 0.3s ease, border-color 0.3s ease;
     }
 
     .theme-toggle {
@@ -190,10 +195,10 @@
     }
 
     input:focus {
-      border-color: #a855f7;
+      border-color: #2563eb;
       background: var(--bg-input-focus);
       transform: scale(1.01);
-      box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
     }
 
     .choices {
@@ -225,23 +230,23 @@
     }
 
     .choice.active {
-      background: #0f766e;
+      background: var(--bg-choice-active);
       color: white;
-      border-color: #0f766e;
+      border-color: var(--border-choice-active);
       font-weight: 800;
-      box-shadow: 0 5px 15px rgba(15, 118, 110, 0.35);
+      box-shadow: 0 5px 15px rgba(15, 23, 42, 0.25);
     }
 
     .site-choice.active {
-      background: linear-gradient(90deg, #ec4899, #f59e0b);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: white;
-      border-color: #ec4899;
+      border-color: #1d4ed8;
     }
 
     .btn {
       width: 100%;
       margin-top: 24px;
-      background: linear-gradient(90deg, #ec4899, #a855f7, #06b6d4);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: white;
       border: none;
       padding: 16px;
@@ -249,7 +254,7 @@
       font-size: 17px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
     }
 
     .btn:active {
