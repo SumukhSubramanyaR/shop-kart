@@ -12,6 +12,10 @@
         if (saved === "dark" || (!saved && prefersDark)) {
           document.documentElement.setAttribute("data-theme", "dark");
         }
+        var savedColor = localStorage.getItem("shopkart-color");
+        if (savedColor) {
+          document.documentElement.setAttribute("data-color", savedColor);
+        }
       } catch (e) { }
     })();
   </script>
@@ -39,6 +43,15 @@
       --border-preview: #93c5fd;
       --text-preview: #1e3a8a;
       --text-footer: #64748b;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-text: #ffffff;
+      --accent-shadow: rgba(37, 99, 235, 0.3);
+      --accent-ring: rgba(37, 99, 235, 0.15);
+      --header-text: #ffffff;
+      --header-pill-bg: rgba(255, 255, 255, 0.22);
+      --header-pill-hover: rgba(255, 255, 255, 0.34);
+      --header-pill-border: rgba(255, 255, 255, 0.35);
     }
 
     [data-theme="dark"] {
@@ -64,6 +77,136 @@
       --border-preview: #3b82f6;
       --text-preview: #dbeafe;
       --text-footer: #64748b;
+    }
+
+    /* Colour Themes */
+    [data-color="red"] {
+      --bg-page: linear-gradient(160deg, #fff1f2, #ffe4e6);
+      --bg-header: linear-gradient(135deg, #dc2626, #991b1b);
+      --bg-choice-active: #dc2626;
+      --border-choice-active: #b91c1c;
+      --bg-preview: #fef2f2;
+      --border-preview: #fca5a5;
+      --text-preview: #991b1b;
+      --accent: #dc2626;
+      --accent-dark: #b91c1c;
+      --accent-shadow: rgba(220, 38, 38, 0.3);
+      --accent-ring: rgba(220, 38, 38, 0.16);
+    }
+
+    [data-theme="dark"][data-color="red"] {
+      --bg-page: linear-gradient(160deg, #1c0508, #2d0a10);
+      --bg-header: linear-gradient(135deg, #991b1b, #450a0a);
+      --bg-choice-active: #dc2626;
+      --border-choice-active: #ef4444;
+      --bg-preview: #450a0a;
+      --border-preview: #ef4444;
+      --text-preview: #fecaca;
+    }
+
+    [data-color="blue"] {
+      --bg-page: linear-gradient(160deg, #eff6ff, #dbeafe);
+      --bg-header: linear-gradient(135deg, #2563eb, #1e40af);
+      --bg-choice-active: #2563eb;
+      --border-choice-active: #1d4ed8;
+      --bg-preview: #eff6ff;
+      --border-preview: #93c5fd;
+      --text-preview: #1e3a8a;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-shadow: rgba(37, 99, 235, 0.3);
+      --accent-ring: rgba(37, 99, 235, 0.15);
+    }
+
+    [data-theme="dark"][data-color="blue"] {
+      --bg-page: linear-gradient(160deg, #020617, #0f172a);
+      --bg-header: linear-gradient(135deg, #1e40af, #0f172a);
+      --bg-choice-active: #2563eb;
+      --border-choice-active: #3b82f6;
+      --bg-preview: #172554;
+      --border-preview: #3b82f6;
+      --text-preview: #dbeafe;
+    }
+
+    [data-color="green"] {
+      --bg-page: linear-gradient(160deg, #ecfdf5, #d1fae5);
+      --bg-header: linear-gradient(135deg, #16a34a, #166534);
+      --bg-choice-active: #16a34a;
+      --border-choice-active: #15803d;
+      --bg-preview: #f0fdf4;
+      --border-preview: #86efac;
+      --text-preview: #166534;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --accent-shadow: rgba(22, 163, 74, 0.3);
+      --accent-ring: rgba(22, 163, 74, 0.16);
+    }
+
+    [data-theme="dark"][data-color="green"] {
+      --bg-page: linear-gradient(160deg, #02180c, #052e16);
+      --bg-header: linear-gradient(135deg, #166534, #052e16);
+      --bg-choice-active: #16a34a;
+      --border-choice-active: #22c55e;
+      --bg-preview: #052e16;
+      --border-preview: #22c55e;
+      --text-preview: #bbf7d0;
+    }
+
+    [data-color="yellow"] {
+      --bg-page: linear-gradient(160deg, #fefce8, #fef08a);
+      --bg-header: linear-gradient(135deg, #facc15, #eab308);
+      --header-text: #422006;
+      --header-pill-bg: rgba(66, 32, 6, 0.12);
+      --header-pill-hover: rgba(66, 32, 6, 0.22);
+      --header-pill-border: rgba(66, 32, 6, 0.25);
+      --bg-choice-active: #eab308;
+      --border-choice-active: #ca8a04;
+      --bg-preview: #fefce8;
+      --border-preview: #facc15;
+      --text-preview: #713f12;
+      --accent: #facc15;
+      --accent-dark: #eab308;
+      --accent-text: #422006;
+      --accent-shadow: rgba(234, 179, 8, 0.35);
+      --accent-ring: rgba(234, 179, 8, 0.25);
+    }
+
+    [data-theme="dark"][data-color="yellow"] {
+      --bg-page: linear-gradient(160deg, #1a1202, #2e2004);
+      --bg-header: linear-gradient(135deg, #ca8a04, #713f12);
+      --header-text: #fef9c3;
+      --header-pill-bg: rgba(255, 255, 255, 0.18);
+      --header-pill-hover: rgba(255, 255, 255, 0.3);
+      --header-pill-border: rgba(255, 255, 255, 0.32);
+      --bg-choice-active: #eab308;
+      --border-choice-active: #facc15;
+      --bg-preview: #422006;
+      --border-preview: #eab308;
+      --text-preview: #fef08a;
+    }
+
+    [data-color="purple"] {
+      --bg-page: linear-gradient(160deg, #faf5ff, #f3e8ff);
+      --bg-header: linear-gradient(135deg, #9333ea, #6b21a8);
+      --bg-choice-active: #9333ea;
+      --border-choice-active: #7e22ce;
+      --bg-preview: #faf5ff;
+      --border-preview: #d8b4fe;
+      --text-preview: #6b21a8;
+      --accent: #9333ea;
+      --accent-dark: #7e22ce;
+      --accent-shadow: rgba(147, 51, 234, 0.3);
+      --accent-ring: rgba(147, 51, 234, 0.16);
+    }
+
+    [data-theme="dark"][data-color="purple"] {
+      --bg-page: linear-gradient(160deg, #130424, #240742);
+      --bg-header: linear-gradient(135deg, #7e22ce, #3b0764);
+      --bg-choice-active: #9333ea;
+      --border-choice-active: #a855f7;
+      --bg-preview: #3b0764;
+      --border-preview: #a855f7;
+      --text-preview: #e9d5ff;
     }
 
     * {
@@ -110,19 +253,26 @@
       position: relative;
       background: var(--bg-header);
       border-bottom: 1px solid var(--border-card);
-      color: white;
-      padding: 28px 20px;
+      color: var(--header-text);
+      padding: 16px 20px 26px;
       text-align: center;
-      transition: background 0.3s ease, border-color 0.3s ease;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
     }
 
-    .theme-toggle {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: rgba(255, 255, 255, 0.22);
-      color: white;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+    .header-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .theme-toggle,
+    .color-theme-btn {
+      background: var(--header-pill-bg);
+      color: var(--header-text);
+      border: 1px solid var(--header-pill-border);
       border-radius: 20px;
       padding: 6px 12px;
       font-size: 12px;
@@ -135,12 +285,72 @@
       transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .theme-toggle:hover {
-      background: rgba(255, 255, 255, 0.34);
+    .theme-toggle:hover,
+    .color-theme-btn:hover {
+      background: var(--header-pill-hover);
     }
 
-    .theme-toggle:active {
+    .theme-toggle:active,
+    .color-theme-btn:active {
       transform: scale(0.95);
+    }
+
+    .color-picker-wrap {
+      position: relative;
+    }
+
+    .color-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 150px;
+      z-index: 20;
+      text-align: left;
+    }
+
+    .color-menu.open {
+      display: flex;
+    }
+
+    .color-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-label);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .color-option:hover {
+      background: var(--bg-choice-hover);
+    }
+
+    .color-option.active {
+      background: var(--bg-choice-hover);
+      font-weight: 800;
+    }
+
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.15);
     }
 
     .header .logo {
@@ -195,10 +405,10 @@
     }
 
     input:focus {
-      border-color: #2563eb;
+      border-color: var(--accent);
       background: var(--bg-input-focus);
       transform: scale(1.01);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+      box-shadow: 0 0 0 4px var(--accent-ring);
     }
 
     .choices {
@@ -231,30 +441,30 @@
 
     .choice.active {
       background: var(--bg-choice-active);
-      color: white;
+      color: var(--accent-text);
       border-color: var(--border-choice-active);
       font-weight: 800;
       box-shadow: 0 5px 15px rgba(15, 23, 42, 0.25);
     }
 
     .site-choice.active {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: white;
-      border-color: #1d4ed8;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: var(--accent-text);
+      border-color: var(--accent-dark);
     }
 
     .btn {
       width: 100%;
       margin-top: 24px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: var(--accent-text);
       border: none;
       padding: 16px;
       border-radius: 14px;
       font-size: 17px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      box-shadow: 0 8px 20px var(--accent-shadow);
     }
 
     .btn:active {
@@ -288,15 +498,37 @@
 
   <div class="card">
     <div class="header">
-      <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode"
-        aria-pressed="false">🌙 Dark</button>
+      <div class="header-controls">
+        <div class="color-picker-wrap">
+          <button type="button" class="color-theme-btn" id="colorThemeBtn" onclick="toggleColorMenu()"
+            aria-haspopup="true" aria-expanded="false">🎨 Change the colour theme</button>
+          <div class="color-menu" id="colorMenu" role="menu" aria-label="Choose colour theme">
+            <button type="button" class="color-option" data-color-option="red" onclick="setColorTheme('red')" role="menuitem">
+              <span class="color-dot" style="background: #dc2626;"></span> Red
+            </button>
+            <button type="button" class="color-option" data-color-option="blue" onclick="setColorTheme('blue')" role="menuitem">
+              <span class="color-dot" style="background: #2563eb;"></span> Blue
+            </button>
+            <button type="button" class="color-option" data-color-option="green" onclick="setColorTheme('green')" role="menuitem">
+              <span class="color-dot" style="background: #16a34a;"></span> Green
+            </button>
+            <button type="button" class="color-option" data-color-option="yellow" onclick="setColorTheme('yellow')" role="menuitem">
+              <span class="color-dot" style="background: #eab308;"></span> Yellow
+            </button>
+            <button type="button" class="color-option" data-color-option="purple" onclick="setColorTheme('purple')" role="menuitem">
+              <span class="color-dot" style="background: #9333ea;"></span> Purple
+            </button>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode"
+          aria-pressed="false">🌙 Dark</button>
+      </div>
       <div class="logo">🛒✨</div>
       <h1>ShopKart</h1>
-      <button onclick="toggleDark()
       <p>✦ Your Smart Shopping Assistant ✦</p>
     </div>
 
-    <div class=" form">
+    <div class="form">
         <label>👤 Your Name</label>
         <input type="text" id="name" placeholder="e.g. Rahul" oninput="showPreview()">
 
@@ -349,9 +581,95 @@
         localStorage.setItem("shopkart-theme", nextTheme);
       } catch (e) { }
       updateThemeButton();
+
+    function updateColorMenu() {
+      const current = document.documentElement.getAttribute("data-color") || "";
+      document.querySelectorAll(".color-option").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-color-option") === current);
+      });
+    }
+
+    function toggleColorMenu() {
+      const menu = document.getElementById("colorMenu");
+      const btn = document.getElementById("colorThemeBtn");
+      const isOpen = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function setColorTheme(color) {
+      document.documentElement.setAttribute("data-color", color);
+      try {
+        localStorage.setItem("shopkart-color", color);
+      } catch (e) { }
+      updateColorMenu();
+      const menu = document.getElementById("colorMenu");
+      const btn = document.getElementById("colorThemeBtn");
+      menu.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    document.addEventListener("click", function (e) {
+      const wrap = document.querySelector(".color-picker-wrap");
+      if (wrap && !wrap.contains(e.target)) {
+        document.getElementById("colorMenu").classList.remove("open");
+        document.getElementById("colorThemeBtn").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        document.getElementById("colorMenu").classList.remove("open");
+        document.getElementById("colorThemeBtn").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    updateColorMenu();
     }
 
     updateThemeButton();
+
+    function updateColorMenu() {
+      const current = document.documentElement.getAttribute("data-color") || "";
+      document.querySelectorAll(".color-option").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-color-option") === current);
+      });
+    }
+
+    function toggleColorMenu() {
+      const menu = document.getElementById("colorMenu");
+      const btn = document.getElementById("colorThemeBtn");
+      const isOpen = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function setColorTheme(color) {
+      document.documentElement.setAttribute("data-color", color);
+      try {
+        localStorage.setItem("shopkart-color", color);
+      } catch (e) { }
+      updateColorMenu();
+      const menu = document.getElementById("colorMenu");
+      const btn = document.getElementById("colorThemeBtn");
+      menu.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    document.addEventListener("click", function (e) {
+      const wrap = document.querySelector(".color-picker-wrap");
+      if (wrap && !wrap.contains(e.target)) {
+        document.getElementById("colorMenu").classList.remove("open");
+        document.getElementById("colorThemeBtn").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        document.getElementById("colorMenu").classList.remove("open");
+        document.getElementById("colorThemeBtn").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    updateColorMenu();
 
     let selectedBudget = "";
     let selectedSite = "amazon";
